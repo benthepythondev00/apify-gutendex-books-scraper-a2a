@@ -1,0 +1,51 @@
+# Gutendex Books Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the Gutendex Books Scraper Apify Actor, returning normalized Project Gutenberg book metadata rows and a deterministic catalog summary.
+
+## What it is
+
+Gutendex Books Scraper A2A is a self-hostable A2A v1.0 agent that wraps the public Apify Actor at https://apify.com/benthepythondev/gutendex-books-scraper. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `gutendex.search_books`: search the Project Gutenberg catalogue by title or author text and maxResults through the Apify Actor. Input fields are query (string, default "python") and maxResults (1 to 1000, default 3). Returns normalized rows with book_id, title, authors, subjects, languages, copyright, download_count, formats, book_url, source and scraped_at.
+- `gutendex.catalog_summary`: run the same request and compute result count, language counts and sorted unique values, copyright counts, top author and subject values, numeric download_count totals and distribution, top downloaded books, missing value counts for the core output fields and a first-row digest from the returned rows only.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-gutendex-books-scraper-a2a.git
+cd apify-gutendex-books-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every successful request runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Product page and live pricing: https://apify.com/benthepythondev/gutendex-books-scraper
+- Source: https://github.com/benthepythondev00/apify-gutendex-books-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"query":"python","maxResults":5}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or Project Gutenberg.

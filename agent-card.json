@@ -1,0 +1,90 @@
+{
+  "name": "Gutendex Books Scraper - Gutenberg Metadata",
+  "description": "Search Project Gutenberg books and export ID, title, authors, subjects, languages, copyright status, downloads, formats and links.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-gutendex-books-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.7",
+  "documentationUrl": "https://apify.com/benthepythondev/gutendex-books-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "gutendex.search_books",
+      "name": "Search Project Gutenberg books",
+      "description": "Run the Gutendex Books Scraper Apify Actor for a query and result count and return normalized Project Gutenberg book metadata records: book_id, title, authors, subjects, languages, copyright, download_count, formats, book_url, source and scraped_at. Maps directly to the Apify Actor input schema: query (title or author search text, default python) and maxResults (1 to 1000, default 3). The Actor reads the public Gutendex API over the Project Gutenberg catalogue and falls back to Internet Archive and Open Library records when Gutendex is unavailable. No login or API key.",
+      "tags": [
+        "project-gutenberg",
+        "gutenberg",
+        "gutendex",
+        "books",
+        "ebooks",
+        "public-domain",
+        "metadata",
+        "catalog",
+        "apify"
+      ],
+      "examples": [
+        "Search Project Gutenberg books for python",
+        "Find books by Jane Austen limit 5",
+        "{\"query\": \"moby dick\", \"maxResults\": 5}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "gutendex.catalog_summary",
+      "name": "Summarize Project Gutenberg book results",
+      "description": "Run the same Gutendex Books Scraper request and return deterministic findings computed only from the returned rows: result count, language code counts and sorted unique values, copyright counts, top author and subject values, numeric download_count totals and distribution, top downloaded books, missing value counts for the core output fields and a first-row digest. No figure is estimated or invented.",
+      "tags": [
+        "gutenberg-summary",
+        "books",
+        "catalog-analytics",
+        "languages",
+        "authors",
+        "subjects",
+        "downloads",
+        "apify"
+      ],
+      "examples": [
+        "Summarize the Project Gutenberg books for science fiction",
+        "Breakdown of languages and top authors for python",
+        "{\"skill\": \"gutendex.catalog_summary\", \"query\": \"python\", \"maxResults\": 25}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-hd44gfqjzg4ktPZF3-qJYugIw3Fj-gutendex-books-scraper.png"
+}
